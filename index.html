@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico Editável - PAV 17 Excelência Operacional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=12">
+    <!-- html2pdf.js and html2canvas via CDN to export as PDF or Image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="controls">
+        <button class="btn" onclick="exportToPDF()">Salvar PDF</button>
+        <button class="btn" onclick="exportToJPG()">Salvar JPG</button>
+        <button class="btn btn-secondary" onclick="resetDefaults()">Restaurar Padrão</button>
+        <div class="control-picker">
+            <label>Cor Títulos:</label>
+            <input type="color" value="#0f2d59" oninput="document.documentElement.style.setProperty('--navy-blue', this.value)">
+        </div>
+        <div class="control-picker">
+            <label>Cor Listas:</label>
+            <input type="color" value="#334155" oninput="document.documentElement.style.setProperty('--text-body', this.value)">
+        </div>
+    </div>
+
+    <div class="infographic-container" id="infographic">
+        
+        <!-- Main Body: 3 columns -->
+        <div class="main-content">
+            
+            <!-- Top Left Group -->
+            <div class="text-group group-top-left">
+                <div class="drag-handle">✥</div>
+                <h3 contenteditable="true">Cultura e Governança</h3>
+                <ul>
+                    <li contenteditable="true">Cultura de Segurança</li>
+                    <li contenteditable="true">Governança de Dados</li>
+                    <li contenteditable="true">Confiabilidade Operacional (IOS)</li>
+                    <li contenteditable="true">Incentivos e Consequências por desempenho em Segurança</li>
+                    <li contenteditable="true">PGR (Higiene Ocupacional)</li>
+                </ul>
+            </div>
+            
+            <!-- Bottom Left Group -->
+            <div class="text-group group-bottom-left">
+                <div class="drag-handle">✥</div>
+                <h3 contenteditable="true">Gestão de Riscos e Controles</h3>
+                <ul>
+                    <li contenteditable="true">Identificação de Riscos</li>
+                    <li contenteditable="true">Análise de Riscos</li>
+                    <li contenteditable="true">Definição de Controles</li>
+                    <li contenteditable="true">Classificação de Controles</li>
+                    <li contenteditable="true">Implementação de Controles</li>
+                    <li contenteditable="true">Verificação de Controles</li>
+                    <li contenteditable="true">Correção / Monitoramento</li>
+                </ul>
+            </div>
+
+            <!-- Column 2 (Center Diagram) -->
+            <div class="diagram-center">
+                <!-- Center Core (Overlay over background.png) -->
+                <div class="center-core">
+                    <div class="drag-handle">✥</div>
+                    <h2 contenteditable="true">PAV 17<br>EXCELÊNCIA OPERACIONAL</h2>
+                    <p contenteditable="true">Segurança que gera valor, protege vidas e impulsiona resultados.</p>
+                </div>
+
+                <!-- Quadrants text overlays -->
+                <div class="quadrant-content quad-top">
+                    <div class="drag-handle">✥</div>
+                    <h4 contenteditable="true">OPERAR + SEGURO</h4>
+                    <p contenteditable="true">Cultura sólida, processos robustos e rotina disciplinada para uma operação segura e confiável.</p>
+                </div>
+
+                <div class="quadrant-content quad-right">
+                    <div class="drag-handle">✥</div>
+                    <h4 contenteditable="true">PARCEIROS PELA VIDA</h4>
+                    <p contenteditable="true">Engajamento e maturidade dos parceiros para uma cadeia segura e sustentável.</p>
+                </div>
+
+                <div class="quadrant-content quad-bottom">
+                    <div class="drag-handle">✥</div>
+                    <h4 contenteditable="true">RISCO ZERO COM CONTROLE</h4>
+                    <p contenteditable="true">Identificar, avaliar e controlar riscos críticos para prevenir eventos e fortalecer a resiliência.</p>
+                </div>
+
+                <div class="quadrant-content quad-left">
+                    <div class="drag-handle">✥</div>
+                    <h4 contenteditable="true">ESCUDOS VITAIS</h4>
+                    <p contenteditable="true">Controles críticos que protegem vidas e garantem a integridade da operação.</p>
+                </div>
+            </div>
+
+            <!-- Top Right Group -->
+            <div class="text-group group-top-right">
+                <div class="drag-handle">✥</div>
+                <h3 contenteditable="true">Eficiência e Inovação</h3>
+                <ul>
+                    <li contenteditable="true">Processos Digitais</li>
+                    <li contenteditable="true">Gestão da Rotina (RITOS)</li>
+                    <li contenteditable="true">Inova SGI (Soft Expert)</li>
+                    <li contenteditable="true">Gestão Operacional CSC/CORP</li>
+                    <li contenteditable="true">Manual Sinalização Viária</li>
+                    <li contenteditable="true">Safety Analytics (IA)</li>
+                </ul>
+            </div>
+            
+            <!-- Bottom Right Group -->
+            <div class="text-group group-bottom-right">
+                <div class="drag-handle">✥</div>
+                <h3 contenteditable="true">Excelência com Terceiros</h3>
+                <ul>
+                    <li contenteditable="true">Processos de Contratação</li>
+                    <li contenteditable="true">Gestão da Mobilização e Monitoramento</li>
+                    <li contenteditable="true">Maturidade da Cultura de Segurança dos Gestores de Contrato</li>
+                    <li contenteditable="true">Controles Críticos</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer-bar">
+            <div class="footer-top-text">
+                <span contenteditable="true">Integração que transforma</span>
+                <span contenteditable="true">Liderança que protege</span>
+                <span contenteditable="true">Resultados que perduram</span>
+            </div>
+            <div class="footer-icons">
+                <div class="footer-icon-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z"/></svg>
+                    <span contenteditable="true">Liderança comprometida</span>
+                </div>
+                <div class="footer-icon-item">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                    <span contenteditable="true">Processos integrados</span>
+                </div>
+                <div class="footer-icon-item">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                    <span contenteditable="true">Decisões baseadas em dados</span>
+                </div>
+                <div class="footer-icon-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span contenteditable="true">Pessoas no centro</span>
+                </div>
+                <div class="footer-icon-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    <span contenteditable="true">Foco no que realmente importa</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Save initial layout for restoration
+        const initialHTML = document.getElementById('infographic').innerHTML;
+
+        function resetDefaults() {
+            if (confirm("Deseja realmente restaurar os textos originais?")) {
+                document.getElementById('infographic').innerHTML = initialHTML;
+            }
+        }
+
+        function exportToPDF() {
+            const element = document.getElementById('infographic');
+            const opt = {
+                margin: 0.2,
+                filename: 'infografico_pav17.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' }
+            };
+            html2pdf().from(element).set(opt).save();
+        }
+
+        function exportToJPG() {
+            const element = document.getElementById('infographic');
+            
+            // Highlight rendering configuration
+            const opt = {
+                scale: 3, // High resolution scale
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            };
+            
+            html2canvas(element, opt).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'infografico_pav17.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.95);
+                link.click();
+            });
+        }
+
+        // Drag and drop implementation for editable text blocks
+        let activeDragElement = null;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let elementStartX = 0;
+        let elementStartY = 0;
+
+        document.addEventListener('mousedown', function(e) {
+            if (e.target.classList.contains('drag-handle')) {
+                e.preventDefault();
+                activeDragElement = e.target.parentElement;
+                
+                // Get exact starting visual coordinates relative to parent container
+                const rect = activeDragElement.getBoundingClientRect();
+                const parentRect = activeDragElement.offsetParent.getBoundingClientRect();
+                
+                elementStartX = rect.left - parentRect.left;
+                elementStartY = rect.top - parentRect.top;
+                
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+                
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            }
+        });
+
+        function onMouseMove(e) {
+            if (activeDragElement) {
+                const dx = e.clientX - dragStartX;
+                const dy = e.clientY - dragStartY;
+                
+                // Clean up positioning constraints that could block coordinates
+                activeDragElement.style.transform = 'none';
+                activeDragElement.style.right = 'auto';
+                activeDragElement.style.bottom = 'auto';
+                
+                activeDragElement.style.left = (elementStartX + dx) + 'px';
+                activeDragElement.style.top = (elementStartY + dy) + 'px';
+            }
+        }
+
+        function onMouseUp() {
+            activeDragElement = null;
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+    </script>
+</body>
+</html>
